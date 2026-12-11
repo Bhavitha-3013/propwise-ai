@@ -19,7 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from backend.app.lookups import KNOWN_ZIPCODES
 
 EXAMPLE_HOUSE = {
-    "bedrooms": 3, "bathrooms": 2.25, "sqft_living": 2000, "sqft_lot": 6000, "floors": 2,
+    "bedrooms": 3, "bathrooms": 2, "sqft_living": 2000, "sqft_lot": 6000, "floors": 2,
     "waterfront": False, "view": 0, "condition": 3, "grade": 8, "sqft_basement": 0,
     "yr_built": 1995, "yr_renovated": 0, "zipcode": "98052",
 }

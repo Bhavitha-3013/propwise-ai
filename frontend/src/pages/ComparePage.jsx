@@ -16,7 +16,7 @@ export const EXAMPLE_SET = [
   { label: 'Redmond (example)', house: EXAMPLE_HOUSE },
   { label: 'Same house in Kent', house: { ...EXAMPLE_HOUSE, zipcode: '98042' } },
   { label: 'Same house in Seattle', house: { ...EXAMPLE_HOUSE, zipcode: '98103' } },
-  { label: 'Bigger, better build', house: { ...EXAMPLE_HOUSE, sqft_living: 3200, grade: 10, bathrooms: 3.25 } },
+  { label: 'Bigger, better build', house: { ...EXAMPLE_HOUSE, sqft_living: 3200, grade: 10, bathrooms: 3 } },
 ]
 
 // Rows of the side-by-side table. better: which direction is "better" for the buyer/owner (for highlighting).
@@ -30,7 +30,7 @@ const ROWS = [
   { key: 'sqft_living', label: 'Living area', get: (h) => h.sqft_living, fmt: (v) => `${num(v)} sq ft`, better: 'high', group: 'Size' },
   { key: 'sqft_lot', label: 'Lot size', get: (h) => h.sqft_lot, fmt: (v) => `${num(v)} sq ft`, better: 'high', group: 'Size' },
   { key: 'bedrooms', label: 'Bedrooms', get: (h) => h.bedrooms, fmt: String, better: 'high', group: 'Size' },
-  { key: 'bathrooms', label: 'Bathrooms', get: (h) => h.bathrooms, fmt: String, better: 'high', group: 'Size' },
+  { key: 'bathrooms', label: 'Bathrooms', get: (h) => Math.round(h.bathrooms), fmt: String, better: 'high', group: 'Size' },
   { key: 'floors', label: 'Floors', get: (h) => h.floors, fmt: String, group: 'Size' },
   { key: 'grade', label: 'Build grade', get: (h) => h.grade, fmt: (v) => `${v} · ${GRADES[v] ?? ''}`, better: 'high', group: 'Quality' },
   { key: 'condition', label: 'Condition', get: (h) => h.condition, fmt: (v) => `${v} · ${CONDITIONS[v] ?? ''}`, better: 'high', group: 'Quality' },
@@ -155,7 +155,7 @@ export default function ComparePage({ items, onRemove, onClear, onLoadExample, g
                   </div>
                   <div className="cmp-price tabular">{r ? money(r.predicted_price) : <span className="skeleton" />}</div>
                   <div className="small muted tabular">{r ? `90%: ${moneyShort(r.price_range_90[0])} – ${moneyShort(r.price_range_90[1])}` : ' '}</div>
-                  <div className="small muted">zip {it.house.zipcode} · {it.house.bedrooms} bd · {it.house.bathrooms} ba · {num(it.house.sqft_living)} sq ft</div>
+                  <div className="small muted">zip {it.house.zipcode} · {it.house.bedrooms} bd · {Math.round(it.house.bathrooms)} ba · {num(it.house.sqft_living)} sq ft</div>
                   <div className="cmp-tags">
                     {tags.map(([t, tone]) => <span key={t} className={`chip ${tone}`}>{t}</span>)}
                   </div>

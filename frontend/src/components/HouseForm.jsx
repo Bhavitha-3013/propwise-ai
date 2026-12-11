@@ -55,7 +55,7 @@ export default function HouseForm({ house, onChange, zipcodes, onSubmit, busy, s
         </div>
         <div className="form-row three">
           <NumberField label="Bedrooms" name="bedrooms" min={1} max={15} {...p} />
-          <NumberField label="Bathrooms" name="bathrooms" step={0.25} min={0.5} max={10} {...p} />
+          <NumberField label="Bathrooms" name="bathrooms" step={1} min={1} max={10} {...p} />
           <NumberField label="Floors" name="floors" step={0.5} min={1} max={3.5} {...p} />
         </div>
       </fieldset>

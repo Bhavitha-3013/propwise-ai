@@ -1,6 +1,6 @@
 // Defaults and choices for the house form (same example as the API docs).
 export const EXAMPLE_HOUSE = {
-  bedrooms: 3, bathrooms: 2.25, sqft_living: 2000, sqft_lot: 6000, floors: 2,
+  bedrooms: 3, bathrooms: 2, sqft_living: 2000, sqft_lot: 6000, floors: 2,
   waterfront: false, view: 0, condition: 3, grade: 8, sqft_basement: 0,
   yr_built: 1995, yr_renovated: 0, zipcode: '98052',
 }

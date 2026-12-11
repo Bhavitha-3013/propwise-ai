@@ -103,7 +103,7 @@ export default function EstimatePage({ house, setHouse, meta, result, setResult,
                     <div><dt>Market segment</dt><dd>{p.segment}</dd></div>
                     <div><dt>Living area</dt><dd>{Number(h.sqft_living).toLocaleString('en-US')} sq ft</dd></div>
                     <div><dt>Lot size</dt><dd>{Number(h.sqft_lot).toLocaleString('en-US')} sq ft</dd></div>
-                    <div><dt>Bedrooms / baths</dt><dd>{h.bedrooms} / {h.bathrooms}</dd></div>
+                    <div><dt>Bedrooms / baths</dt><dd>{h.bedrooms} / {Math.round(h.bathrooms)}</dd></div>
                     <div><dt>Floors</dt><dd>{h.floors}</dd></div>
                     <div><dt>Grade</dt><dd>{h.grade} · {GRADES[h.grade] ?? ''}</dd></div>
                     <div><dt>Condition</dt><dd>{h.condition} · {CONDITIONS[h.condition] ?? ''}</dd></div>
