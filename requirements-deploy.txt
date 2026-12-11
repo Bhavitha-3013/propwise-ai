@@ -1,0 +1,16 @@
+# PropWise AI - the smaller set of libraries the live backend needs (Render installs these).
+# requirements.txt has the full list for working on your own computer (Jupyter, MLflow, charts...).
+# Versions are pinned to exactly the ones the committed models in models/ were built with,
+# so Render can load them straight away instead of retraining.
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+xgboost==3.4.1
+joblib==1.6.0
+optuna==5.1.0        # only imported to read the saved tuning settings
+folium==1.0.0        # builds the map if the models ever need retraining
+fastapi==0.167.0
+pydantic==2.14.4
+uvicorn[standard]==0.56.0

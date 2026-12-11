@@ -1,7 +1,7 @@
 // All calls to the FastAPI backend live here, so the pages never deal with fetch details.
 // In development Vite forwards /api to http://127.0.0.1:8000 (see vite.config.js).
-// For a deployed site (Stage 9), set VITE_API_URL to the backend's address.
-const BASE = import.meta.env.VITE_API_URL ?? ''
+// For the deployed site, set VITE_API_URL to the backend's address (e.g. https://propwise-api.onrender.com).
+const BASE = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
 
 export class ApiError extends Error {}
 
@@ -29,7 +29,9 @@ async function request(path, options = {}) {
       ...options,
     })
   } catch {
-    throw new ApiError('Cannot reach the PropWise API. Is the backend running (uvicorn backend.app.main:app)?')
+    throw new ApiError(BASE
+      ? 'Cannot reach the PropWise API. The free server sleeps when unused and takes about a minute to wake up, so please try again shortly.'
+      : 'Cannot reach the PropWise API. Is the backend running (uvicorn backend.app.main:app)?')
   }
   const body = await res.json().catch(() => null)
   if (!res.ok) throw new ApiError(readableError(res.status, body))

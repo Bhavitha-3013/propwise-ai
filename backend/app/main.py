@@ -77,10 +77,14 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Let the React frontend (Stage 8, served on port 5173 in development) call this API
+# Let the React frontend call this API. Locally it runs on port 5173; once deployed,
+# put the website address(es) in the ALLOWED_ORIGINS setting, separated by commas,
+# e.g. ALLOWED_ORIGINS=https://propwise-ai.vercel.app
+LOCAL_ORIGINS = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173"]
+EXTRA_ORIGINS = [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=LOCAL_ORIGINS + EXTRA_ORIGINS,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

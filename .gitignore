@@ -179,3 +179,12 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# --- PropWise AI ---
+node_modules/
+frontend/dist/
+mlruns/
+mlflow.db
+.vercel
+.DS_Store
+data/processed/*.csv
+data/processed/split_report.json

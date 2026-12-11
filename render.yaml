@@ -1,0 +1,21 @@
+# Render "Blueprint": tells Render how to run the PropWise AI backend (FastAPI).
+# Render reads this file when you choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: propwise-api
+    runtime: python
+    plan: free
+    # Install libraries, then check the saved models. The models in models/ are already
+    # built, so this is quick; it only retrains (about 5 min) if library versions differ.
+    buildCommand: pip install -r requirements-deploy.txt && python -m ml.build_models
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # Never train while the website is running (the free server has only 512 MB of memory);
+      # training happens in the build step above instead.
+      - key: PROPWISE_AUTO_BUILD
+        value: "0"
+      # Your Vercel website address, e.g. https://propwise-ai.vercel.app (add it after Vercel is set up)
+      - key: ALLOWED_ORIGINS
+        sync: false
