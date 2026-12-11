@@ -63,7 +63,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Estimate' }))  // the app opens on Home
     fireEvent.click(await screen.findByRole('button', { name: 'Estimate price' }))
     expect(await screen.findByTestId('predicted-price')).toHaveTextContent('$624,700')
-    expect(screen.getByText('Affordable outer suburbs')).toBeInTheDocument()
+    expect(screen.getAllByText('Affordable outer suburbs').length).toBeGreaterThan(0)
     expect(screen.getByText('Why this price?')).toBeInTheDocument()
 
     // check an asking price
