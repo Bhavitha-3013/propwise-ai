@@ -45,6 +45,7 @@ export const api = {
   meta: () => request('/api/v1/meta'),
   metrics: () => request('/api/v1/metrics'),
   mapData: () => request('/api/v1/map'),
+  evaluation: () => request('/api/v1/evaluation'),
   predict: (house) => post('/api/v1/predict', house),
   explain: (house, top = 8) => post(`/api/v1/explain?top=${top}`, house),
   assess: (house, askingPrice) => post('/api/v1/assess', { house, asking_price: askingPrice }),

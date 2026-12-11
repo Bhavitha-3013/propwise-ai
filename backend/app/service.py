@@ -20,6 +20,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
+from backend.app import analytics
 from backend.app.lookups import training_data, zip_defaults
 from backend.app.schemas import HouseFeatures
 from ml import config
@@ -165,4 +166,15 @@ class PropWiseService:
         }
 
     def map_data(self) -> dict:
-        return json.loads((REPORTS / "map_data.json").read_text())
+        data = json.loads((REPORTS / "map_data.json").read_text())
+        if not hasattr(self, "_zone_details"):     # computed once, on first request
+            train = training_data()
+            self._zone_details = analytics.zone_details(train, self.zones, self.segmenter.predict(train))
+        data["zone_details"] = self._zone_details
+        return data
+
+    def evaluation(self) -> dict:
+        """Real test-set predictions vs actual prices: scatter, residuals, error by price band."""
+        if not hasattr(self, "_evaluation"):
+            self._evaluation = {"model": self.card["model"], **analytics.evaluation(REPORTS)}
+        return self._evaluation

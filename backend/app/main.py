@@ -17,6 +17,7 @@ Endpoints (all JSON):
     POST /api/v1/compare       compare 2-5 houses side by side
     GET  /api/v1/metrics       model accuracy, model comparison, price-range coverage
     GET  /api/v1/map           segment + zone data for the map
+    GET  /api/v1/evaluation    test-set predictions vs real prices (charts on the Model page)
 
 How it works: the models are loaded **once** when the server starts (in
 ``lifespan``), not on every request, so each prediction takes milliseconds.
@@ -153,3 +154,9 @@ def metrics():
 def map_data():
     """Segment profiles and price zones for the frontend map."""
     return service().map_data()
+
+
+@app.get("/api/v1/evaluation", tags=["info"])
+def evaluation():
+    """Held-out test set: actual vs predicted sample, residual distribution, error by price band."""
+    return service().evaluation()

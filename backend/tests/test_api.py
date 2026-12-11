@@ -137,3 +137,25 @@ def test_version_check_detects_mismatch(monkeypatch):
     if any("missing" in p for p in build_models.problems()):
         pytest.skip("models not built")
     assert any("xgboost" in p for p in build_models.problems())
+
+
+def test_evaluation_uses_the_real_test_set(client):
+    r = client.get("/api/v1/evaluation")
+    assert r.status_code == 200
+    body = r.json()
+    card = client.get("/api/v1/metrics").json()["test_metrics"]
+    assert body["n"] == client.get("/api/v1/metrics").json()["test_rows"]
+    assert abs(body["metrics"]["R2"] - card["R2"]) < 1e-3          # same numbers as the model card
+    assert abs(body["metrics"]["MAE"] - card["MAE"]) < 1
+    assert sum(b["count"] for b in body["residual_hist_pct"]) == body["n"]
+    assert 0 < len(body["scatter"]) <= body["n"]
+    assert len(body["by_price_band"]) == 5
+
+
+def test_map_has_zone_details(client):
+    body = client.get("/api/v1/map").json()
+    details = body["zone_details"]["zones"]
+    assert len(details) == len(body["zones"])
+    for z in details:
+        assert len(z["outline"]) >= 3
+        assert abs(sum(s["share_pct"] for s in z["segment_mix"]) - 100) < 1

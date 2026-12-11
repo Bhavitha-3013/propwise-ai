@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { api } from './api.js'
 import { EXAMPLE_HOUSE } from './houseOptions.js'
 import EstimatePage from './pages/EstimatePage.jsx'
-import ComparePage, { MAX_COMPARE } from './pages/ComparePage.jsx'
+import ComparePage, { EXAMPLE_SET, MAX_COMPARE } from './pages/ComparePage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import MapPage from './pages/MapPage.jsx'
 import HomePage from './pages/HomePage.jsx'
@@ -87,7 +87,8 @@ export default function App() {
         )}
         {tab === 'compare' && (
           <ComparePage items={compareList} goToEstimate={() => setTab('estimate')}
-            onRemove={removeAt} onClear={() => setCompareList([])} />
+            onRemove={removeAt} onClear={() => setCompareList([])}
+            onLoadExample={() => setCompareList(EXAMPLE_SET)} />
         )}
         {tab === 'map' && <MapPage highlightZone={result?.prediction.zone.zone_id} />}
         {tab === 'model' && <DashboardPage />}
@@ -96,7 +97,7 @@ export default function App() {
         <div className="footer-inner">
           <span className="brand"><span className="brand-mark"><Icon name="home" /></span>PropWise AI</span>
           <span>© 2026 Bhavitha · Built with XGBoost, SHAP, FastAPI &amp; React</span>
-          <a href="https://github.com/YOUR-USERNAME/propwise-ai" target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a>
+          <a href="https://github.com/Bhavitha-3013/propwise-ai" target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a>
         </div>
       </footer>
     </>
