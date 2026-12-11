@@ -448,3 +448,6 @@ td.num { white-space: nowrap; }
 .tab .icon-svg { display: block; }
 .count { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; line-height: 1; }
 @media (max-width: 1200px) and (min-width: 961px) { .tab { padding: 8px 9px; } .topbar-inner { gap: 16px; } }
+
+/* Mute the OpenStreetMap colours so the price zones stand out */
+.soft-tiles { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
