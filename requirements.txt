@@ -1,0 +1,34 @@
+# PropWise AI - Python dependencies
+# Install with:  pip install -r requirements.txt   (Python 3.11+)
+# Versions are minimums that the Stage 1 notebook was tested with.
+
+# --- Stage 1: data + EDA ---------------------------------------------
+pandas>=3.0          # tables (DataFrames): loading, cleaning, grouping
+numpy>=2.3           # fast maths on arrays
+scipy>=1.15          # statistics: skewness, Q-Q plots, Spearman correlation
+matplotlib>=3.10     # the base plotting library
+seaborn>=0.13        # nicer statistical charts on top of matplotlib
+jupyterlab>=4.4      # the notebook environment
+ipykernel>=6.29      # lets Jupyter run this Python environment
+scikit-learn>=1.7    # pipelines, splitting, encoders, models (GroupKFold shuffle needs 1.6+)
+
+# --- Stage 4: advanced models -----------------------------------------
+lightgbm>=4.3        # gradient boosting (fast, leaf-wise trees)
+xgboost>=2.1         # gradient boosting (level-wise trees)
+optuna>=4.0          # hyperparameter tuning (Bayesian optimisation + pruning)
+mlflow>=2.16         # experiment tracking dashboard
+joblib>=1.4          # saving / loading the trained model
+
+# --- Stage 6: segmentation map -------------------------------------------
+folium>=0.17         # interactive Leaflet maps saved as HTML
+
+# --- Stage 7: backend API ---------------------------------------------
+fastapi>=0.115       # the web framework (also installs pydantic for input validation)
+uvicorn[standard]>=0.30   # the server that runs the FastAPI app
+httpx>=0.27          # needed by FastAPI's TestClient in the API tests
+
+# --- Testing -----------------------------------------------------------
+pytest>=8.3
+
+# --- Added in later stages (kept commented so Stage 1 installs fast) ---
+# (Stage 5 needs no new libraries: SHAP values come from LightGBM/XGBoost built-in TreeSHAP)

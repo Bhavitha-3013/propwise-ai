@@ -1,0 +1,346 @@
+{
+ "segments": [
+  {
+   "segment": "Affordable outer suburbs",
+   "houses": 4885,
+   "share_pct": 28.25,
+   "median_price": 325000.0,
+   "median_ppsf": 178.33,
+   "median_sqft": 1830.0,
+   "median_lot": 7969.0,
+   "median_grade": 7.0,
+   "median_age": 31.0,
+   "waterfront_pct": 0.12,
+   "lat": 47.46,
+   "long": -122.15
+  },
+  {
+   "segment": "Classic city homes",
+   "houses": 6021,
+   "share_pct": 34.83,
+   "median_price": 427000.0,
+   "median_ppsf": 292.74,
+   "median_sqft": 1510.0,
+   "median_lot": 6500.0,
+   "median_grade": 7.0,
+   "median_age": 68.0,
+   "waterfront_pct": 0.55,
+   "lat": 47.61,
+   "long": -122.3
+  },
+  {
+   "segment": "New urban townhomes",
+   "houses": 1404,
+   "share_pct": 8.12,
+   "median_price": 433750.0,
+   "median_ppsf": 291.75,
+   "median_sqft": 1480.0,
+   "median_lot": 1525.5,
+   "median_grade": 8.0,
+   "median_age": 8.0,
+   "waterfront_pct": 0.07,
+   "lat": 47.62,
+   "long": -122.3
+  },
+  {
+   "segment": "Rural & acreage",
+   "houses": 1164,
+   "share_pct": 6.73,
+   "median_price": 550000.0,
+   "median_ppsf": 220.92,
+   "median_sqft": 2540.0,
+   "median_lot": 58932.0,
+   "median_grade": 8.0,
+   "median_age": 31.0,
+   "waterfront_pct": 1.29,
+   "lat": 47.52,
+   "long": -122.06
+  },
+  {
+   "segment": "Upscale suburban",
+   "houses": 3815,
+   "share_pct": 22.07,
+   "median_price": 760000.0,
+   "median_ppsf": 255.85,
+   "median_sqft": 3010.0,
+   "median_lot": 9409.0,
+   "median_grade": 9.0,
+   "median_age": 23.0,
+   "waterfront_pct": 2.04,
+   "lat": 47.6,
+   "long": -122.18
+  }
+ ],
+ "zones": [
+  {
+   "zone": 0,
+   "houses": 1039,
+   "lat": 47.548,
+   "long": -122.3795,
+   "median_price": 420000.0,
+   "median_ppsf": 288.7572,
+   "value_rank": 7
+  },
+  {
+   "zone": 1,
+   "houses": 728,
+   "lat": 47.3604,
+   "long": -122.0446,
+   "median_price": 320000.0,
+   "median_ppsf": 171.1126,
+   "value_rank": 24
+  },
+  {
+   "zone": 2,
+   "houses": 665,
+   "lat": 47.6304,
+   "long": -122.0685,
+   "median_price": 621138.0,
+   "median_ppsf": 268.4524,
+   "value_rank": 9
+  },
+  {
+   "zone": 3,
+   "houses": 904,
+   "lat": 47.7518,
+   "long": -122.3215,
+   "median_price": 399000.0,
+   "median_ppsf": 238.1297,
+   "value_rank": 14
+  },
+  {
+   "zone": 4,
+   "houses": 668,
+   "lat": 47.5685,
+   "long": -122.0127,
+   "median_price": 646150.0,
+   "median_ppsf": 258.4405,
+   "value_rank": 11
+  },
+  {
+   "zone": 5,
+   "houses": 472,
+   "lat": 47.3119,
+   "long": -122.3659,
+   "median_price": 264725.0,
+   "median_ppsf": 145.6016,
+   "value_rank": 30
+  },
+  {
+   "zone": 6,
+   "houses": 774,
+   "lat": 47.5018,
+   "long": -122.1854,
+   "median_price": 369995.0,
+   "median_ppsf": 196.1432,
+   "value_rank": 20
+  },
+  {
+   "zone": 7,
+   "houses": 856,
+   "lat": 47.6514,
+   "long": -122.3697,
+   "median_price": 645000.0,
+   "median_ppsf": 384.5612,
+   "value_rank": 1
+  },
+  {
+   "zone": 8,
+   "houses": 594,
+   "lat": 47.3815,
+   "long": -122.1764,
+   "median_price": 291000.0,
+   "median_ppsf": 153.1089,
+   "value_rank": 27
+  },
+  {
+   "zone": 9,
+   "houses": 188,
+   "lat": 47.4768,
+   "long": -121.7561,
+   "median_price": 426000.0,
+   "median_ppsf": 208.7021,
+   "value_rank": 17
+  },
+  {
+   "zone": 10,
+   "houses": 442,
+   "lat": 47.437,
+   "long": -122.3457,
+   "median_price": 338747.5,
+   "median_ppsf": 197.7955,
+   "value_rank": 19
+  },
+  {
+   "zone": 11,
+   "houses": 195,
+   "lat": 47.213,
+   "long": -121.9991,
+   "median_price": 289000.0,
+   "median_ppsf": 164.9123,
+   "value_rank": 25
+  },
+  {
+   "zone": 12,
+   "houses": 835,
+   "lat": 47.736,
+   "long": -122.2102,
+   "median_price": 450000.0,
+   "median_ppsf": 239.0438,
+   "value_rank": 13
+  },
+  {
+   "zone": 13,
+   "houses": 174,
+   "lat": 47.4613,
+   "long": -122.0364,
+   "median_price": 511500.0,
+   "median_ppsf": 205.1954,
+   "value_rank": 18
+  },
+  {
+   "zone": 14,
+   "houses": 453,
+   "lat": 47.7357,
+   "long": -122.0959,
+   "median_price": 653000.0,
+   "median_ppsf": 250.0,
+   "value_rank": 12
+  },
+  {
+   "zone": 15,
+   "houses": 721,
+   "lat": 47.6116,
+   "long": -122.3008,
+   "median_price": 628000.0,
+   "median_ppsf": 362.3134,
+   "value_rank": 3
+  },
+  {
+   "zone": 16,
+   "houses": 484,
+   "lat": 47.3553,
+   "long": -122.2966,
+   "median_price": 265000.0,
+   "median_ppsf": 157.069,
+   "value_rank": 26
+  },
+  {
+   "zone": 17,
+   "houses": 785,
+   "lat": 47.5492,
+   "long": -122.2714,
+   "median_price": 427000.0,
+   "median_ppsf": 266.4557,
+   "value_rank": 10
+  },
+  {
+   "zone": 18,
+   "houses": 580,
+   "lat": 47.4485,
+   "long": -122.1606,
+   "median_price": 329975.0,
+   "median_ppsf": 175.3886,
+   "value_rank": 22
+  },
+  {
+   "zone": 19,
+   "houses": 875,
+   "lat": 47.6871,
+   "long": -122.3011,
+   "median_price": 559000.0,
+   "median_ppsf": 334.6154,
+   "value_rank": 4
+  },
+  {
+   "zone": 20,
+   "houses": 310,
+   "lat": 47.5361,
+   "long": -121.8721,
+   "median_price": 499000.0,
+   "median_ppsf": 210.1274,
+   "value_rank": 16
+  },
+  {
+   "zone": 21,
+   "houses": 573,
+   "lat": 47.6079,
+   "long": -122.1883,
+   "median_price": 865000.0,
+   "median_ppsf": 371.6216,
+   "value_rank": 2
+  },
+  {
+   "zone": 22,
+   "houses": 12,
+   "lat": 47.7217,
+   "long": -121.3765,
+   "median_price": 172500.0,
+   "median_ppsf": 171.8865,
+   "value_rank": 23
+  },
+  {
+   "zone": 23,
+   "houses": 460,
+   "lat": 47.7007,
+   "long": -121.9821,
+   "median_price": 500000.0,
+   "median_ppsf": 232.7006,
+   "value_rank": 15
+  },
+  {
+   "zone": 24,
+   "houses": 601,
+   "lat": 47.4946,
+   "long": -122.3218,
+   "median_price": 255000.0,
+   "median_ppsf": 176.9744,
+   "value_rank": 21
+  },
+  {
+   "zone": 25,
+   "houses": 335,
+   "lat": 47.2775,
+   "long": -122.2544,
+   "median_price": 263000.0,
+   "median_ppsf": 147.8616,
+   "value_rank": 28
+  },
+  {
+   "zone": 26,
+   "houses": 984,
+   "lat": 47.6927,
+   "long": -122.3647,
+   "median_price": 499000.0,
+   "median_ppsf": 327.7791,
+   "value_rank": 5
+  },
+  {
+   "zone": 27,
+   "houses": 616,
+   "lat": 47.6788,
+   "long": -122.1657,
+   "median_price": 618550.0,
+   "median_ppsf": 306.0154,
+   "value_rank": 6
+  },
+  {
+   "zone": 28,
+   "houses": 347,
+   "lat": 47.3179,
+   "long": -122.1761,
+   "median_price": 284000.0,
+   "median_ppsf": 147.3735,
+   "value_rank": 29
+  },
+  {
+   "zone": 29,
+   "houses": 619,
+   "lat": 47.5579,
+   "long": -122.128,
+   "median_price": 728935.0,
+   "median_ppsf": 277.381,
+   "value_rank": 8
+  }
+ ]
+}

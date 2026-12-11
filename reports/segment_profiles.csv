@@ -1,0 +1,6 @@
+segment,houses,share_pct,median_price,median_ppsf,median_sqft,median_lot,median_grade,median_age,waterfront_pct,lat,long
+Affordable outer suburbs,4885,28.25,325000.0,178.33,1830.0,7969.0,7.0,31.0,0.12,47.46,-122.15
+Classic city homes,6021,34.83,427000.0,292.74,1510.0,6500.0,7.0,68.0,0.55,47.61,-122.3
+New urban townhomes,1404,8.12,433750.0,291.75,1480.0,1525.5,8.0,8.0,0.07,47.62,-122.3
+Rural & acreage,1164,6.73,550000.0,220.92,2540.0,58932.0,8.0,31.0,1.29,47.52,-122.06
+Upscale suburban,3815,22.07,760000.0,255.85,3010.0,9409.0,9.0,23.0,2.04,47.6,-122.18

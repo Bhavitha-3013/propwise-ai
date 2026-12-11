@@ -1,0 +1,11 @@
+{
+  "target_coverage_%": 90,
+  "conformal_adjustment_log": 0.0687,
+  "conformal_adjustment_pct": 7.11,
+  "train_oof_coverage_raw_%": 77.25,
+  "train_oof_coverage_calibrated_%": 90.01,
+  "test_coverage_raw_%": 78.03,
+  "test_coverage_calibrated_%": 90.8,
+  "test_median_width_%_of_price": 49.8,
+  "test_median_width_$": 218389.0
+}

@@ -1,0 +1,50 @@
+// All calls to the FastAPI backend live here, so the pages never deal with fetch details.
+// In development Vite forwards /api to http://127.0.0.1:8000 (see vite.config.js).
+// For a deployed site (Stage 9), set VITE_API_URL to the backend's address.
+const BASE = import.meta.env.VITE_API_URL ?? ''
+
+export class ApiError extends Error {}
+
+// FastAPI validation errors (422) come as a list: [{loc: ["body","grade"], msg: "..."}]
+export function readableError(status, body) {
+  const d = body?.detail
+  if (Array.isArray(d)) {
+    return d
+      .map((e) => {
+        const field = (e.loc ?? []).filter((x) => x !== 'body' && x !== 'house' && typeof x === 'string').join(' > ')
+        const msg = String(e.msg ?? '').replace(/^Value error, /, '')
+        return field ? `${field}: ${msg}` : msg
+      })
+      .join('; ')
+  }
+  if (typeof d === 'string') return d
+  return `Request failed (HTTP ${status})`
+}
+
+async function request(path, options = {}) {
+  let res
+  try {
+    res = await fetch(BASE + path, {
+      headers: { 'Content-Type': 'application/json' },
+      ...options,
+    })
+  } catch {
+    throw new ApiError('Cannot reach the PropWise API. Is the backend running (uvicorn backend.app.main:app)?')
+  }
+  const body = await res.json().catch(() => null)
+  if (!res.ok) throw new ApiError(readableError(res.status, body))
+  return body
+}
+
+const post = (path, data) => request(path, { method: 'POST', body: JSON.stringify(data) })
+
+export const api = {
+  health: () => request('/health'),
+  meta: () => request('/api/v1/meta'),
+  metrics: () => request('/api/v1/metrics'),
+  mapData: () => request('/api/v1/map'),
+  predict: (house) => post('/api/v1/predict', house),
+  explain: (house, top = 8) => post(`/api/v1/explain?top=${top}`, house),
+  assess: (house, askingPrice) => post('/api/v1/assess', { house, asking_price: askingPrice }),
+  compare: (houses) => post('/api/v1/compare', { houses }),
+}
