@@ -35,7 +35,8 @@ describe('App', () => {
   it('connects to the API and estimates the example house', async () => {
     render(<App />)
     expect(await screen.findByText('API connected')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Estimate price' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Estimate' }))  // the app opens on Home
+    fireEvent.click(await screen.findByRole('button', { name: 'Estimate price' }))
     expect(await screen.findByTestId('predicted-price')).toHaveTextContent('$624,700')
     expect(screen.getByText('Affordable outer suburbs')).toBeInTheDocument()
     expect(screen.getByText('Why this price?')).toBeInTheDocument()
@@ -58,6 +59,7 @@ describe('App', () => {
       ? { ok: false, status: 422, json: async () => ({ detail: [{ loc: ['body', 'zipcode'], msg: 'Value error, 12345 is not a King County zip code' }] }) }
       : { ok: true, status: 200, json: async () => RESPONSES[Object.keys(RESPONSES).find((p) => url.startsWith(p))] })))
     render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: 'Estimate' }))  // the app opens on Home
     fireEvent.click(await screen.findByRole('button', { name: 'Estimate price' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('zipcode: 12345 is not a King County zip code')
   })

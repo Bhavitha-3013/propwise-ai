@@ -5,12 +5,15 @@ import EstimatePage from './pages/EstimatePage.jsx'
 import ComparePage, { MAX_COMPARE } from './pages/ComparePage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import MapPage from './pages/MapPage.jsx'
+import HomePage from './pages/HomePage.jsx'
+import Icon from './components/Icons.jsx'
 
 const TABS = [
-  ['estimate', 'Estimate'],
-  ['compare', 'Compare'],
-  ['map', 'Market map'],
-  ['model', 'Model performance'],
+  ['home', 'Home', 'home'],
+  ['estimate', 'Estimate', 'estimate'],
+  ['compare', 'Compare', 'compare'],
+  ['map', 'Market Map', 'map'],
+  ['model', 'Model Performance', 'chart'],
 ]
 
 // Keep the comparison list after a page refresh
@@ -23,7 +26,9 @@ function useStoredList(key) {
 }
 
 export default function App() {
-  const [tab, setTab] = useState('estimate')
+  const [tab, setTabState] = useState('home')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const setTab = (t) => { setTabState(t); setMenuOpen(false); if (typeof window.scrollTo === 'function') try { window.scrollTo({ top: 0, behavior: 'smooth' }) } catch { /* ignore */ } }
   const [house, setHouse] = useState(EXAMPLE_HOUSE)
   const [result, setResult] = useState(null)
   const [meta, setMeta] = useState(null)
@@ -45,20 +50,31 @@ export default function App() {
   return (
     <>
       <header className="topbar">
-        <div className="brand"><img src="/favicon.svg" alt="" />PropWise AI</div>
-        <nav className="tabs">
-          {TABS.map(([id, name]) => (
-            <button key={id} className={`tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}>
-              {name}{id === 'compare' && compareList.length > 0 ? ` (${compareList.length})` : ''}
-            </button>
-          ))}
-        </nav>
-        <div className="status" title={health.detail ?? ''}>
-          <span className={`dot ${health.status === 'ok' ? 'ok' : health.status === 'error' ? 'bad' : ''}`} />
-          {health.status === 'ok' ? 'API connected' : health.status === 'error' ? 'API not reachable' : 'Connecting…'}
+        <div className="topbar-inner">
+          <button className="brand" onClick={() => setTab('home')} aria-label="PropWise AI home">
+            <span className="brand-mark"><Icon name="home" /></span>
+            <span>PropWise <span className="ai">AI</span></span>
+          </button>
+          <nav className={`tabs ${menuOpen ? 'open' : ''}`}>
+            {TABS.map(([id, name, icon]) => (
+              <button key={id} className={`tab ${tab === id ? 'active' : ''}`} onClick={() => setTab(id)}
+                aria-current={tab === id ? 'page' : undefined}>
+                <Icon name={icon} />{name}
+                {id === 'compare' && compareList.length > 0 && <span className="count">{compareList.length}</span>}
+              </button>
+            ))}
+          </nav>
+          <div className="status" title={health.detail ?? ''}>
+            <span className={`dot ${health.status === 'ok' ? 'ok' : health.status === 'error' ? 'bad' : ''}`} />
+            <span className="status-text">{health.status === 'ok' ? 'API connected' : health.status === 'error' ? 'API not reachable' : 'Connecting…'}</span>
+          </div>
+          <button className="menu-btn" onClick={() => setMenuOpen((o) => !o)} aria-label="Menu" aria-expanded={menuOpen}>
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+          </button>
         </div>
       </header>
       <main>
+        {tab === 'home' && <HomePage onGo={setTab} />}
         {health.status === 'error' && (
           <div className="error" role="alert">
             {health.detail ?? 'The API is not ready.'} Start the backend in another Command Prompt:
@@ -76,6 +92,13 @@ export default function App() {
         {tab === 'map' && <MapPage highlightZone={result?.prediction.zone.zone_id} />}
         {tab === 'model' && <DashboardPage />}
       </main>
+      <footer className="footer">
+        <div className="footer-inner">
+          <span className="brand"><span className="brand-mark"><Icon name="home" /></span>PropWise AI</span>
+          <span>© 2026 Bhavitha · Built with XGBoost, SHAP, FastAPI &amp; React</span>
+          <a href="https://github.com/YOUR-USERNAME/propwise-ai" target="_blank" rel="noreferrer"><Icon name="github" />GitHub</a>
+        </div>
+      </footer>
     </>
   )
 }

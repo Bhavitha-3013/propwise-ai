@@ -32,34 +32,45 @@ export default function HouseForm({ house, onChange, zipcodes, onSubmit, busy, s
   const p = { house, onChange }
   return (
     <form className="form" onSubmit={(e) => { e.preventDefault(); onSubmit() }}>
-      <label className="field">
-        Zip code (neighbourhood)
-        <select value={house.zipcode} onChange={(e) => onChange({ ...house, zipcode: e.target.value })}>
-          {(zipcodes ?? [{ zipcode: house.zipcode }]).map((z) => (
-            <option key={z.zipcode} value={z.zipcode}>
-              {z.zipcode}{z.median_price ? ` · typical ${moneyShort(z.median_price)}` : ''}
-            </option>
-          ))}
-        </select>
-      </label>
-      <div className="form-row">
-        <NumberField label="Bedrooms" name="bedrooms" min={1} max={15} {...p} />
-        <NumberField label="Bathrooms" name="bathrooms" step={0.25} min={0.5} max={10} {...p} />
-      </div>
-      <div className="form-row">
-        <NumberField label="Living area (sq ft)" name="sqft_living" step={10} min={300} max={15000} {...p} />
-        <NumberField label="Lot size (sq ft)" name="sqft_lot" step={100} min={500} max={2000000} {...p} />
-      </div>
-      <div className="form-row">
+      <fieldset className="form-section">
+        <legend><span className="sec-num">1</span>Location</legend>
+        <label className="field">
+          Zip code (neighbourhood)
+          <select value={house.zipcode} onChange={(e) => onChange({ ...house, zipcode: e.target.value })}>
+            {(zipcodes ?? [{ zipcode: house.zipcode }]).map((z) => (
+              <option key={z.zipcode} value={z.zipcode}>
+                {z.zipcode}{z.median_price ? ` · typical ${moneyShort(z.median_price)}` : ''}
+              </option>
+            ))}
+          </select>
+          <span className="hint">Latitude, longitude and neighbour sizes are filled in from the zip code.</span>
+        </label>
+      </fieldset>
+
+      <fieldset className="form-section">
+        <legend><span className="sec-num">2</span>Size and layout</legend>
+        <div className="form-row">
+          <NumberField label="Living area (sq ft)" name="sqft_living" step={10} min={300} max={15000} {...p} />
+          <NumberField label="Lot size (sq ft)" name="sqft_lot" step={100} min={500} max={2000000} {...p} />
+        </div>
+        <div className="form-row three">
+          <NumberField label="Bedrooms" name="bedrooms" min={1} max={15} {...p} />
+          <NumberField label="Bathrooms" name="bathrooms" step={0.25} min={0.5} max={10} {...p} />
+          <NumberField label="Floors" name="floors" step={0.5} min={1} max={3.5} {...p} />
+        </div>
+      </fieldset>
+
+      <fieldset className="form-section">
+        <legend><span className="sec-num">3</span>Quality and age</legend>
+        <SelectField label="Build grade (quality)" name="grade" options={GRADES} {...p} />
+        <div className="form-row">
+          <SelectField label="Condition" name="condition" options={CONDITIONS} {...p} />
+          <SelectField label="View" name="view" options={VIEWS} {...p} />
+        </div>
         <NumberField label="Year built" name="yr_built" min={1900} max={2015} {...p} />
-        <NumberField label="Floors" name="floors" step={0.5} min={1} max={3.5} {...p} />
-      </div>
-      <SelectField label="Build grade (quality)" name="grade" options={GRADES} {...p} />
-      <div className="form-row">
-        <SelectField label="Condition" name="condition" options={CONDITIONS} {...p} />
-        <SelectField label="View" name="view" options={VIEWS} {...p} />
-      </div>
-      <details>
+      </fieldset>
+
+      <details className="form-section more">
         <summary>More details (basement, renovation, waterfront)</summary>
         <div className="form" style={{ marginTop: 10 }}>
           <div className="form-row">
@@ -72,7 +83,7 @@ export default function HouseForm({ house, onChange, zipcodes, onSubmit, busy, s
           </label>
         </div>
       </details>
-      <button className="btn" type="submit" disabled={busy}>{busy ? 'Working…' : submitLabel}</button>
+      <button className="btn lg block" type="submit" disabled={busy}>{busy ? 'Working…' : submitLabel}</button>
     </form>
   )
 }
