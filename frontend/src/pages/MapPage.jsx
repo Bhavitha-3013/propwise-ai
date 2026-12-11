@@ -39,19 +39,19 @@ function FlyTo({ target }) {
 }
 
 function ZoneDetails({ z, d, measure, onClose }) {
-  const county = d.zone_details.county_median_ppsf
+  const county = d.zone_details?.county_median_ppsf
   return (
     <div className="zone-panel">
       <div className="zone-panel-head">
         <div>
           <span className="kicker">Price zone {z.zone}</span>
-          <h2>{z.top_zipcodes.length ? `Around ${z.top_zipcodes.join(', ')}` : `Zone ${z.zone}`}</h2>
+          <h2>{z.top_zipcodes?.length ? `Around ${z.top_zipcodes.join(', ')}` : `Zone ${z.zone}`}</h2>
         </div>
         <button className="icon-btn" onClick={onClose} aria-label="Close zone details"><Icon name="close" /></button>
       </div>
       <div className="zone-badges">
         <span className="chip">#{z.value_rank} of {d.zones.length} by $/sq ft</span>
-        <span className={`chip ${z.ppsf_vs_county_pct >= 0 ? '' : 'teal'}`}>{signedPct(z.ppsf_vs_county_pct, 0)} vs county</span>
+        {z.ppsf_vs_county_pct != null && <span className={`chip ${z.ppsf_vs_county_pct >= 0 ? '' : 'teal'}`}>{signedPct(z.ppsf_vs_county_pct, 0)} vs county</span>}
       </div>
       <div className="zone-stats">
         <div><span className="label">Median price</span><b className="tabular">{money(z.median_price)}</b></div>
@@ -65,7 +65,7 @@ function ZoneDetails({ z, d, measure, onClose }) {
       </div>
       <div className="zone-mix">
         <span className="label">Kinds of homes here</span>
-        {z.segment_mix.filter((s) => s.share_pct >= 1).map((s) => (
+        {(z.segment_mix ?? []).filter((s) => s.share_pct >= 1).map((s) => (
           <div key={s.segment} className="mix-row">
             <span>{s.segment}</span>
             <span className="mix-bar"><i style={{ width: `${s.share_pct}%` }} /></span>
@@ -73,17 +73,17 @@ function ZoneDetails({ z, d, measure, onClose }) {
           </div>
         ))}
       </div>
-      <p className="note">County median: ${county.toFixed(0)} per sq ft. {measure === 'price' ? 'Colour shows median price.' : 'Colour shows median price per sq ft.'}</p>
+      <p className="note">{county != null && `County median: $${county.toFixed(0)} per sq ft. `} {measure === 'price' ? 'Colour shows median price.' : 'Colour shows median price per sq ft.'}</p>
     </div>
   )
 }
 
-export default function MapPage({ highlightZone }) {
+export default function MapPage({ highlightZone, initialSegment = 'all' }) {
   const [d, setD] = useState(null)
   const [error, setError] = useState(null)
   const [measure, setMeasure] = useState('ppsf')
   const [tiers, setTiers] = useState(() => new Set(STEPS.map((_, i) => i)))
-  const [segment, setSegment] = useState('all')
+  const [segment, setSegment] = useState(initialSegment)
   const [selected, setSelected] = useState(null)
   const [flyTarget, setFlyTarget] = useState(null)
   useEffect(() => { api.mapData().then(setD).catch((e) => setError(e.message)) }, [])

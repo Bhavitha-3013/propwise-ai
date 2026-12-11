@@ -5,6 +5,9 @@ const BASE = (import.meta.env.VITE_API_URL ?? '').trim().replace(/\/+$/, '')
 
 export class ApiError extends Error {}
 
+// True on the deployed site, where the free backend sleeps when unused and needs a minute to wake up
+export const IS_REMOTE = Boolean(BASE)
+
 // FastAPI validation errors (422) come as a list: [{loc: ["body","grade"], msg: "..."}]
 export function readableError(status, body) {
   const d = body?.detail

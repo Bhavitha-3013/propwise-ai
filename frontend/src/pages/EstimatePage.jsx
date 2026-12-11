@@ -99,6 +99,8 @@ export default function EstimatePage({ house, setHouse, meta, result, setResult,
                 <div className="card">
                   <div className="card-head"><h2>Property summary</h2><p className="muted small">The house that was valued.</p></div>
                   <dl className="summary">
+                    <div><dt>Zip code</dt><dd>{h.zipcode}</dd></div>
+                    <div><dt>Market segment</dt><dd>{p.segment}</dd></div>
                     <div><dt>Living area</dt><dd>{Number(h.sqft_living).toLocaleString('en-US')} sq ft</dd></div>
                     <div><dt>Lot size</dt><dd>{Number(h.sqft_lot).toLocaleString('en-US')} sq ft</dd></div>
                     <div><dt>Bedrooms / baths</dt><dd>{h.bedrooms} / {h.bathrooms}</dd></div>
